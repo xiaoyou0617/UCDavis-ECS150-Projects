@@ -1,1 +1,9 @@
 .DS_Store
+
+# ECS 150 Project 1: generated test results and build artifacts
+/ecs150-coursework/project1/initial-utilities/*/tests-out/
+/ecs150-coursework/project1/initial-utilities/*/*.dSYM/
+/ecs150-coursework/project1/initial-utilities/wcat/wcat
+/ecs150-coursework/project1/initial-utilities/wgrep/wgrep
+/ecs150-coursework/project1/initial-utilities/wzip/wzip
+/ecs150-coursework/project1/initial-utilities/wunzip/wunzip
