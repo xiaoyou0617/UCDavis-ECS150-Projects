@@ -34,7 +34,19 @@ bool FileService::endswith(string str, string suffix) {
 }
 
 void FileService::get(HTTPRequest *request, HTTPResponse *response) {
-  string path = this->m_basedir + request->getPath();
+  // Reject ".." before filesystem access, following the assignment's simple policy.
+  // This is intentionally conservative: names such as "a..b" are also rejected.
+  string requestPath = request->getPath();
+  size_t requestPathLength = requestPath.size();
+
+  for (int i = 0; i + 1 < requestPathLength; i++) {
+    if (requestPath[i] == '.' && requestPath[i + 1] == '.') {
+      response->setStatus(403);
+      return;
+    }
+  }
+
+  string path = this->m_basedir + requestPath;
   string fileContents = this->readFile(path);
   if (fileContents.size() == 0) {
     response->setStatus(403);
@@ -68,7 +80,7 @@ string FileService::readFile(string path) {
 }
 
 void FileService::head(HTTPRequest *request, HTTPResponse *response) {
-  // HEAD is the same as get but with no body
+  // HEAD uses GET's path validation and file handling, but sends no response body.
   this->get(request, response);
   response->setBody("");
 }
