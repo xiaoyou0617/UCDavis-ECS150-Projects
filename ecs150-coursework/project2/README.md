@@ -93,7 +93,7 @@ In either mode, if you hit the end-of-file marker (EOF), you should call
 `exit(0)` and exit gracefully. 
 
 To parse the input line into constituent pieces, you might want to use
-the `stl::string` class. Read the man page (carefully) for more details.
+the `std::string` class. Read the man page (carefully) for more details.
 
 To execute commands, look into `fork()`, `exec()`, and `wait()/waitpid()`.
 See the man pages for these functions, and also read the relevant [book
