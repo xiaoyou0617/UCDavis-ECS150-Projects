@@ -7,3 +7,8 @@
 /ecs150-coursework/project1/initial-utilities/wgrep/wgrep
 /ecs150-coursework/project1/initial-utilities/wzip/wzip
 /ecs150-coursework/project1/initial-utilities/wunzip/wunzip
+
+# ECS 150 Project 2: generated test results and build artifacts
+/ecs150-coursework/project2/**/tests-out/
+/ecs150-coursework/project2/**/wish
+/ecs150-coursework/project2/**/*.dSYM/
