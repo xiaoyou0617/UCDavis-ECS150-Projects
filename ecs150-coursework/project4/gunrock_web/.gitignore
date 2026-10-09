@@ -10,6 +10,18 @@ ds3cp
 ds3rm
 tests-out
 
+# Local test executables and writable disk images
+/localfs-tests
+/local-filesystem-tests
+/request-test
+/disk.img
+/test.img
+/test-*.img
+
+# macOS metadata and debug symbols
+.DS_Store
+*.dSYM/
+
 # Prerequisites
 *.d
 

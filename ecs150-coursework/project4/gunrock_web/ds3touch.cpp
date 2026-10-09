@@ -10,9 +10,7 @@ using namespace std;
 
 int main(int argc, char *argv[]) {
   if (argc != 4) {
-    cerr << argv[0] << ": diskImageFile parentInode fileName" << endl;
-    cerr << "For example:" << endl;
-    cerr << "    $ " << argv[0] << " a.img 0 a.txt" << endl;
+    cerr << "Error creating file" << endl;
     return 1;
   }
 
@@ -23,6 +21,18 @@ int main(int argc, char *argv[]) {
   int parentInode = stoi(argv[2]);
   string fileName = string(argv[3]);
   */
+
+  Disk disk(argv[1], UFS_BLOCK_SIZE);
+  LocalFileSystem fileSystem(&disk);
+  int parentInode = stoi(argv[2]);
+  string fileName = string(argv[3]);
+  int status;
+
+  status = fileSystem.create(parentInode, UFS_REGULAR_FILE, fileName);
+  if (status < 0) {
+    cerr << "Error creating file" << endl;
+    return 1;
+  }
   
   return 0;
 }

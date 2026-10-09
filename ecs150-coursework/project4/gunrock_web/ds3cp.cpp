@@ -28,6 +28,45 @@ int main(int argc, char *argv[]) {
   string srcFile = string(argv[2]);
   int dstInode = stoi(argv[3]);
   */
+
+  Disk disk(argv[1], UFS_BLOCK_SIZE);
+  LocalFileSystem fileSystem(&disk);
+  string srcFile = string(argv[2]);
+  int dstInode = stoi(argv[3]);
+  int status;
+
+  // first, read the file from the source path
+  int fd = open(srcFile.data(), O_RDONLY);
+  if (fd < 0) {
+    cerr << "Could not write to dst_file" << endl;
+    return 1;
+  }
+
+  char buf[1024];
+  string fileData;
+  while (true) {
+    status = read(fd, buf, 1024);
+    if (status < 0) {
+      close(fd);
+      cerr << "Could not write to dst_file" << endl;
+      return 1;
+    } else if (status == 0) {
+      break;
+    }
+
+    for (int i = 0; i < status; i++) {
+      fileData.push_back(buf[i]);
+    }
+  }
+
+  close(fd);
+
+  // Write directly to the existing destination file.
+  status = fileSystem.write(dstInode, fileData.data(), fileData.size());
+  if (status < 0) {
+    cerr << "Could not write to dst_file" << endl;
+    return 1;
+  }
   
   return 0;
 }
