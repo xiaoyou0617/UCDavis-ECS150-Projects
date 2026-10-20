@@ -39,7 +39,7 @@ void FileService::get(HTTPRequest *request, HTTPResponse *response) {
   string requestPath = request->getPath();
   size_t requestPathLength = requestPath.size();
 
-  for (int i = 0; i + 1 < requestPathLength; i++) {
+  for (size_t i = 0; i + 1 < requestPathLength; i++) {
     if (requestPath[i] == '.' && requestPath[i + 1] == '.') {
       response->setStatus(403);
       return;

@@ -24,7 +24,7 @@ using namespace std;
 
 int PORT = 8080;
 int THREAD_POOL_SIZE = 1;
-int BUFFER_SIZE = 1;
+size_t BUFFER_SIZE = 1;
 string BASEDIR = "static";
 string SCHEDALG = "FIFO";
 string LOGFILE = "/dev/null";
