@@ -32,7 +32,7 @@ void DistributedFileSystemService::get(HTTPRequest *request, HTTPResponse *respo
   int current_inode = 0;
   int status;
   inode_t inode;
-  for (int i = 0; i < names.size(); i++) {
+  for (size_t i = 0; i < names.size(); i++) {
     status = fileSystem->lookup(current_inode, names[i]);
 
     if (status == -ENOTFOUND) {
@@ -121,7 +121,7 @@ void DistributedFileSystemService::put(HTTPRequest *request, HTTPResponse *respo
   int current_inode = 0;
   int status;
   inode_t inode;
-  for (int i = 0; i < names.size() - 1; i++) {
+  for (size_t i = 0; i < names.size() - 1; i++) {
     status = fileSystem->lookup(current_inode, names[i]);
 
     if (status == -ENOTFOUND) {
@@ -205,7 +205,7 @@ void DistributedFileSystemService::del(HTTPRequest *request, HTTPResponse *respo
 
   int current_inode = 0;
   int status;
-  for (int i = 0; i < names.size() - 1; i++) {
+  for (size_t i = 0; i < names.size() - 1; i++) {
     status = fileSystem->lookup(current_inode, names[i]);
     if (status == -ENOTFOUND) {
       throw ClientError::notFound();
