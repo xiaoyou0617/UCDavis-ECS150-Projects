@@ -1,4 +1,4 @@
-# ECS 150 Midterm Winter 25
+# ECS 150 Midterm Spring 24
 
 Status: Completed.
 

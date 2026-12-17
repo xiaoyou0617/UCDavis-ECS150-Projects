@@ -155,7 +155,7 @@ the structures are as follows:
 - The data region (some number of 4KB blocks, depending on the number of data blocks)
 
 More details about on-disk structures can be found in the header
-[ufs.h](ufs.h), which you should use. Specifically, this has a very
+[ufs.h](gunrock_web/include/ufs.h), which you should use. Specifically, this has a very
 specific format for the super block, inode, and directory
 entries. Bitmaps just have one bit per allocated unit as described in
 the book.
